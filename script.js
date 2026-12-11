@@ -6,7 +6,7 @@ document.addEventListener('mousemove', (e) => {
 });
 
 // Typing effect for greeting
-const greetingText = "Hey You Know What! You're the most adorable human i ever met! 💖";
+const greetingText = "To the most beautiful girl in the world, my best friend and my future wife... today is all about YOU! 💖";
 const greetingElement = document.querySelector('.greeting');
 let charIndex = 0;
 
@@ -14,12 +14,33 @@ function typeGreeting() {
     if (charIndex < greetingText.length) {
         greetingElement.textContent += greetingText.charAt(charIndex);
         charIndex++;
-        setTimeout(typeGreeting, 100);
+        setTimeout(typeGreeting, 70);
     }
 }
 
+// Rotating nicknames under the title
+const nicknames = [
+    'Sweetheart 💗', 'Pandaaa 🐼', 'Cutiepie 🥰', 'Wifeyy 💍', 'Best Friend 🤞',
+    'Darling 💕', 'Baby 😘', 'Princess 👑', 'Jaan ❤️', 'Future Wife 💍', 'Everything ✨'
+];
+const nicknameWord = document.querySelector('.nickname-word');
+let nicknameIndex = 0;
+
+function rotateNickname() {
+    gsap.to(nicknameWord, {
+        opacity: 0,
+        y: -10,
+        duration: 0.4,
+        onComplete: () => {
+            nicknameIndex = (nicknameIndex + 1) % nicknames.length;
+            nicknameWord.textContent = nicknames[nicknameIndex];
+            gsap.fromTo(nicknameWord, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 });
+        }
+    });
+}
+
 // Create floating elements
-const floatingElements = ['💖', '✨', '🌸', '💫', '💕'];
+const floatingElements = ['⭐', '✨', '🌙', '💫', '💖'];
 function createFloating() {
     const element = document.createElement('div');
     element.className = 'floating';
@@ -57,6 +78,11 @@ window.addEventListener('load', () => {
         y: -20,
         ease: "back.out"
     });
+
+    // Nickname line
+    nicknameWord.textContent = nicknames[0];
+    gsap.to('.nickname', { opacity: 1, duration: 1, delay: 0.6 });
+    setInterval(rotateNickname, 2200);
 
     // Start typing effect
     typeGreeting();

@@ -9,9 +9,7 @@
 
 body {
     min-height: 100vh;
-    background: linear-gradient(-45deg, #ffe6e6, #e6e6ff, #ffebf5);
-    background-size: 400% 400%;
-    animation: gradientBG 15s ease infinite;
+    background: radial-gradient(ellipse at bottom, #2e1b4f 0%, #120d2e 55%, #05040f 100%) fixed;
     font-family: 'Quicksand', sans-serif;
     overflow-x: hidden;
     padding: 2rem;
@@ -133,9 +131,34 @@ h1 {
 }
 
 .teddy-hug {
-    width: 200px;
-    margin: 0 auto;
+    /* shrinks with the screen, never wider than its container */
+    width: min(260px, 100%);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #ff8fc8;
+    box-shadow: 0 0 25px rgba(255, 143, 200, 0.6);
     transform: scale(0);
+}
+
+/* Zoomed in on your faces in IMG_3969.jpeg.
+   scale = zoom level; translate = which part of the photo is centered
+   (first value: negative moves view right, second: positive moves view up). */
+.teddy-hug img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.7) translate(-9%, 3%);
+}
+
+.subtitle {
+    color: #f1e6ff;
+    font-size: 1.2rem;
+    margin-top: -1rem;
+    margin-bottom: 1rem;
 }
 
 @keyframes gradientBG {
@@ -191,4 +214,26 @@ h1 {
     color: #ff69b4;
     margin-top: 1rem;
     opacity: 0.7;
+}
+
+/* Button spacing: the button grows to 110-120% in story mode, so it needs extra room
+   above and below or it overlaps the reason card and the counter. */
+.shuffle-button {
+    display: inline-block;
+    max-width: 100%;
+    margin: 3rem auto 1.5rem;
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem; }
+    .reason-card { margin: 1rem 0.5rem; padding: 1.5rem 1.2rem; }
+    .shuffle-button {
+        max-width: 86%;            /* leaves room to scale up without touching the edges */
+        padding: 0.9rem 1.4rem;
+        font-size: 1.05rem;
+        margin: 3rem auto 1.75rem;
+    }
+    .reason-counter { margin-top: 0.5rem; }
+    .ending-section { margin-top: 2.5rem; padding: 1rem 0.5rem; }
+    .ending-text { font-size: 1.6rem; }
 }

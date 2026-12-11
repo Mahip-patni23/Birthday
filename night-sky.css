@@ -1,0 +1,61 @@
+/* Shared night-sky background: twinkling stars, shooting stars and a moon.
+   Elements are created by night-sky.js. */
+
+.night-sky {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.night-sky .star {
+    position: absolute;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+    animation: starTwinkle var(--duration, 3s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes starTwinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50%      { opacity: 1;   transform: scale(1.2); }
+}
+
+.night-sky .shooting-star {
+    position: absolute;
+    width: 140px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9));
+    opacity: 0;
+    animation: shootingStar 1.3s ease-out forwards;
+}
+
+@keyframes shootingStar {
+    0%   { opacity: 0; transform: translate(0, 0) rotate(-35deg); }
+    10%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(-450px, 315px) rotate(-35deg); }
+}
+
+.night-sky .moon {
+    position: absolute;
+    top: 7%;
+    right: 9%;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    box-shadow: inset 16px -6px 0 0 #fdf3c7;
+    filter: drop-shadow(0 0 12px rgba(253, 243, 199, 0.6));
+}
+
+@media (max-width: 768px) {
+    .night-sky .moon { width: 45px; height: 45px; box-shadow: inset 10px -4px 0 0 #fdf3c7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .night-sky .star { animation: none; opacity: 0.7; }
+    .night-sky .shooting-star { display: none; }
+}

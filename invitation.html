@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Our Wedding Invitation 💍</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="invitation.css">
+</head>
+<body class="locked">
+    <button class="sound-toggle" id="soundToggle" aria-label="Toggle music" hidden>♪</button>
+
+    <main class="invite">
+
+        <!-- ============ Scene 1 + 2: glitter, curtains, couple ============ -->
+        <section class="stage" id="stage">
+            <div class="stage-back"></div>
+
+            <!-- Dancing couple on a round podium, with mist. JS turns the couple (music-box style). -->
+            <svg class="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                <defs>
+                    <linearGradient id="gownFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#fff7f9"/>
+                        <stop offset="0.55" stop-color="#f6d9df"/>
+                        <stop offset="1" stop-color="#e5a9b6"/>
+                    </linearGradient>
+                    <linearGradient id="suitFill" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stop-color="#150407"/>
+                        <stop offset="0.6" stop-color="#2c0b11"/>
+                        <stop offset="1" stop-color="#4a1720"/>
+                    </linearGradient>
+                    <radialGradient id="podTop" cx="50%" cy="45%" r="60%">
+                        <stop offset="0" stop-color="#ffd6de"/>
+                        <stop offset="0.45" stop-color="#d9798b"/>
+                        <stop offset="1" stop-color="#6b1424"/>
+                    </radialGradient>
+                    <linearGradient id="podSide" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#5a0f1c"/>
+                        <stop offset="1" stop-color="#120206"/>
+                    </linearGradient>
+                    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="3" result="b"/>
+                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+                    <filter id="mistBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+
+                    <!-- Figures are drawn in a 200x300 box (centre x=100, feet y≈290) and placed on the podium -->
+                    <g id="bride">
+                        <g transform="translate(95 388) scale(1.05)">
+                            <g id="gownSwing">
+                                <g filter="url(#glow)">
+                                    <path fill="url(#gownFill)" d="M80 112 Q90 117 100 112 C108 146 140 206 178 280 Q140 294 88 295 Q36 296 0 284 C24 236 66 166 80 112 Z"/>
+                                    <path fill="rgba(255,255,255,0.5)" d="M82 114 C76 166 42 226 20 286 Q86 298 164 286 C136 226 104 166 98 114 Z"/>
+                                </g>
+                                <g fill="none" stroke="rgba(190,105,125,0.35)" stroke-width="1.4">
+                                    <path d="M84 118 C76 176 54 236 32 288"/>
+                                    <path d="M88 118 C84 178 74 238 66 292"/>
+                                    <path d="M93 118 C94 178 98 238 104 293"/>
+                                    <path d="M97 118 C108 176 130 234 156 287"/>
+                                </g>
+                                <path fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1" d="M2 284 Q46 292 92 293 Q146 292 176 280"/>
+                            </g>
+                            <path fill="#fbeef1" d="M80 86 Q90 84 100 86 L99 113 Q90 118 81 113 Z"/>
+                            <path fill="#e7c1b3" d="M79 72 Q90 66 101 72 L100 87 Q90 84 80 87 Z"/>
+                            <rect x="86" y="52" width="8" height="16" fill="#e7c1b3"/>
+                            <path fill="none" stroke="#e7c1b3" stroke-width="3.6" stroke-linecap="round" d="M98 74 Q110 66 124 64"/>
+                            <circle cx="89" cy="46" r="9.5" fill="#e7c1b3"/>
+                            <path fill="#2b0d10" d="M79 46 Q79 35 89 35 Q97 35 98 42 Q90 40 86 47 Q84 56 88 62 Q80 60 79 46 Z"/>
+                            <circle cx="80" cy="41" r="4.5" fill="#2b0d10"/>
+                            <path fill="rgba(255,240,245,0.3)" d="M80 40 C58 110 44 200 22 284 Q54 282 74 252 C78 182 84 116 90 44 Z"/>
+                        </g>
+                    </g>
+
+                    <g id="groomBody">
+                        <path fill="url(#suitFill)" d="M104 150 L106 288 L116 288 L119 200 L122 288 L132 288 L132 150 Z"/>
+                        <path fill="url(#suitFill)" d="M98 66 Q115 58 134 66 Q138 108 134 152 L102 152 Q96 110 98 66 Z"/>
+                        <path fill="none" stroke="#1d060a" stroke-width="7" stroke-linecap="round" d="M101 74 Q88 86 82 100"/>
+                        <rect x="106" y="52" width="9" height="14" fill="#c99a8a"/>
+                    </g>
+                    <g id="groomFront">
+                        <g transform="translate(95 388) scale(1.05)">
+                            <use href="#groomBody"/>
+                            <path fill="#eadbdd" d="M107 64 L111 78 L115 64 Z"/>
+                            <circle cx="110" cy="44" r="10" fill="#b98878"/>
+                            <path fill="#160406" d="M99 41 Q100 30 111 30 Q122 31 121 46 Q120 54 114 56 Q116 46 110 41 Q104 38 99 41 Z"/>
+                            <path fill="none" stroke="#8e6254" stroke-width="0.8" d="M101 46 Q99 48 101 50"/>
+                        </g>
+                    </g>
+                    <g id="groomBack">
+                        <g transform="translate(95 388) scale(1.05)">
+                            <use href="#groomBody"/>
+                            <circle cx="110" cy="44" r="10.5" fill="#160406"/>
+                        </g>
+                    </g>
+                </defs>
+
+                <g class="mist" filter="url(#mistBlur)">
+                    <ellipse cx="70" cy="440" rx="70" ry="45" fill="rgba(255,205,218,0.16)"/>
+                    <ellipse cx="95" cy="540" rx="105" ry="55" fill="rgba(255,200,214,0.24)"/>
+                    <ellipse cx="150" cy="620" rx="120" ry="40" fill="rgba(255,190,205,0.2)"/>
+                    <ellipse cx="320" cy="580" rx="80" ry="45" fill="rgba(255,190,205,0.12)"/>
+                </g>
+
+                <!-- podium -->
+                <path d="M35 690 L35 736 Q200 792 365 736 L365 690 Z" fill="url(#podSide)"/>
+                <ellipse cx="200" cy="690" rx="165" ry="36" fill="url(#podTop)"/>
+                <ellipse cx="200" cy="690" rx="165" ry="36" fill="none" stroke="rgba(255,140,165,0.9)" stroke-width="9" filter="url(#soft)"/>
+                <ellipse class="pod-rim" cx="200" cy="690" rx="165" ry="36" fill="none" stroke="#ffe3e9" stroke-width="2.4"/>
+                <ellipse id="danceShadow" cx="200" cy="694" rx="80" ry="14" fill="rgba(255,235,240,0.55)" filter="url(#soft)"/>
+
+                <!-- couple: view A (bride in front) and view B (mirrored, groom in front) -->
+                <g id="dancer">
+                    <g id="viewA"><use href="#groomFront"/><use href="#bride"/></g>
+                    <g id="viewB" opacity="0" transform="translate(400 0) scale(-1 1)"><use href="#bride"/><use href="#groomBack"/></g>
+                </g>
+            </svg>
+
+            <canvas class="sparkles" id="sparkles"></canvas>
+
+            <div class="curtain curtain-left"></div>
+            <div class="curtain curtain-right"></div>
+
+
+            <div class="stage-text">
+                <p class="families fade-item">Together with their families</p>
+                <h1 class="names">
+                    <span class="script write" data-name="partner1"></span>
+                    <span class="amp fade-item">&amp;</span>
+                    <span class="script write" data-name="partner2"></span>
+                </h1>
+                <p class="invites fade-item">invite you to celebrate their wedding</p>
+                <p class="date-line fade-item" id="dateLine"></p>
+                <p class="venue fade-item" data-field="venue"></p>
+            </div>
+
+            <div class="scroll-hint" id="scrollHint">scroll<span></span></div>
+
+            <!-- glitter cover -->
+            <canvas class="glitter" id="glitter"></canvas>
+            <div class="glitter-ui" id="glitterUi">
+                <div class="glitter-top">
+                    <p class="hiding">An invitation is hiding under the glitter</p>
+                    <p class="initials" data-field="initials"></p>
+                </div>
+                <div class="glitter-bottom">
+                    <p class="blow">Blow on the glitter</p>
+                    <p class="tap" id="tapHint">or simply tap</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Scene 3: silk + envelope letter ============ -->
+        <section class="silk" id="silk">
+            <div class="silk-sticky">
+                <svg class="silk-bg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                        <filter id="silkWide" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+                        <filter id="silkSharp" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
+                        <linearGradient id="silkBase" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#2a020c"/>
+                            <stop offset="0.5" stop-color="#4c0619"/>
+                            <stop offset="1" stop-color="#1d0108"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="400" height="800" fill="url(#silkBase)"/>
+                    <!-- broad sheen bands between folds -->
+                    <g fill="none" stroke-linecap="round" filter="url(#silkWide)">
+                        <path class="fold f1" d="M-40 120 C 60 60, 140 200, 230 140 S 380 60, 450 130" stroke="#a3173d" stroke-width="60"/>
+                        <path class="fold f2" d="M-40 330 C 80 260, 160 420, 260 340 S 400 280, 450 360" stroke="#8d1234" stroke-width="70"/>
+                        <path class="fold f3" d="M-40 560 C 70 500, 170 640, 270 560 S 390 500, 450 580" stroke="#9c1539" stroke-width="64"/>
+                        <path class="fold f4" d="M-40 760 C 90 700, 180 820, 290 750 S 400 720, 450 780" stroke="#7a0e2c" stroke-width="60"/>
+                    </g>
+                    <!-- bright crest highlights -->
+                    <g fill="none" stroke-linecap="round" filter="url(#silkSharp)">
+                        <path class="fold f1" d="M-20 128 C 60 72, 140 206, 230 148 S 370 74, 430 132" stroke="#ff8fb0" stroke-width="5" opacity="0.75"/>
+                        <path class="fold f2" d="M-20 338 C 80 272, 160 428, 260 348 S 390 292, 430 366" stroke="#ff7fa3" stroke-width="6" opacity="0.7"/>
+                        <path class="fold f3" d="M-20 566 C 70 512, 170 646, 270 568 S 380 512, 430 586" stroke="#ff8fb0" stroke-width="5" opacity="0.7"/>
+                        <path class="fold f4" d="M-20 766 C 90 712, 180 826, 290 758 S 390 732, 430 786" stroke="#ff7fa3" stroke-width="4" opacity="0.55"/>
+                    </g>
+                </svg>
+                <div class="silk-shade"></div>
+
+                <div class="envelope" id="envelope">
+                    <svg class="env-back" viewBox="0 0 300 200" aria-hidden="true">
+                        <defs>
+                            <pattern id="lace" width="26" height="26" patternUnits="userSpaceOnUse">
+                                <rect width="26" height="26" fill="#2a0611"/>
+                                <g fill="none" stroke="#b9788a" stroke-width="0.8" opacity="0.85">
+                                    <circle cx="13" cy="13" r="2.2"/>
+                                    <ellipse cx="13" cy="8.5" rx="2" ry="3.2"/>
+                                    <ellipse cx="13" cy="17.5" rx="2" ry="3.2"/>
+                                    <ellipse cx="8.5" cy="13" rx="3.2" ry="2"/>
+                                    <ellipse cx="17.5" cy="13" rx="3.2" ry="2"/>
+                                    <path d="M0 0 Q6 4 4 10 M26 0 Q20 4 22 10 M0 26 Q6 22 4 16 M26 26 Q20 22 22 16"/>
+                                </g>
+                                <g fill="#c98a9b" opacity="0.7">
+                                    <circle cx="0" cy="13" r="0.9"/><circle cx="26" cy="13" r="0.9"/>
+                                    <circle cx="13" cy="0" r="0.9"/><circle cx="13" cy="26" r="0.9"/>
+                                </g>
+                            </pattern>
+                        </defs>
+                        <rect x="2" y="40" width="296" height="158" fill="#1c040b"/>
+                        <path d="M2 42 L150 -38 L298 42 Z" fill="url(#lace)" stroke="#f4dbe2" stroke-width="1.2"/>
+                        <path d="M2 42 L150 -38 L298 42" fill="none" stroke="#f4dbe2" stroke-width="3" stroke-dasharray="0 6" stroke-linecap="round"/>
+                    </svg>
+
+                    <div class="letter-clip">
+                        <article class="letter" id="letter">
+                            <span class="pearl"></span>
+                            <h2>Dear family and friends</h2>
+                            <p data-field="letter"></p>
+                            <p class="letter-sign"><span data-name="partner1"></span> &amp; <span data-name="partner2"></span></p>
+                        </article>
+                    </div>
+
+                    <svg class="env-front" viewBox="0 0 300 200" aria-hidden="true">
+                        <path d="M2 42 L150 128 L298 42 L298 198 L2 198 Z" fill="url(#lace)"/>
+                        <path d="M2 42 L150 128 L298 42 L298 198 L2 198 Z" fill="none" stroke="#f4dbe2" stroke-width="1.2"/>
+                        <path d="M2 42 L150 128 L298 42" fill="none" stroke="#f4dbe2" stroke-width="3" stroke-dasharray="0 6" stroke-linecap="round"/>
+                        <path d="M2 198 L298 198" fill="none" stroke="#f4dbe2" stroke-width="3" stroke-dasharray="0 6" stroke-linecap="round"/>
+                        <path d="M2 42 L80 198 M298 42 L220 198" stroke="rgba(0,0,0,0.35)" stroke-width="1"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Scene 4: save the date calendar ============ -->
+        <section class="save" id="save">
+            <div class="wave-top"></div>
+            <h2 class="save-title reveal">Save the date</h2>
+            <p class="save-sub reveal">Turn the pages to our day</p>
+
+            <div class="calendar reveal" id="calendar">
+                <div class="cal-head" data-field="initials"></div>
+                <div class="cal-pages" id="calPages"></div>
+                <svg class="pearls" id="pearls" viewBox="0 0 60 200" aria-hidden="true"></svg>
+            </div>
+            <p class="cal-hint" id="calHint">tap the page to turn it</p>
+
+            <div class="final" id="finalNote">
+                <p class="final-script">We can't wait to celebrate with you</p>
+                <p class="final-date" id="finalDate"></p>
+                <p class="final-venue" data-field="venue"></p>
+                <p class="final-sign"><span data-name="partner1"></span> &amp; <span data-name="partner2"></span></p>
+            </div>
+
+            <a class="back-link" href="last.html">← Back to our love story</a>
+        </section>
+    </main>
+
+    <script src="invitation.js"></script>
+</body>
+</html>

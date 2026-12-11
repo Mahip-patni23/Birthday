@@ -1,0 +1,292 @@
+/* Styles for the last page: photo gallery, lightbox, future-wife letter, heart burst. */
+
+/* ---------- Gallery ---------- */
+.gallery {
+    position: relative;
+    z-index: 3;
+    max-width: 1300px;
+    margin: 5rem auto 0;
+    padding: 0 1.5rem;
+    text-align: center;
+}
+
+.gallery-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.2rem;
+    color: #ff8fc8;
+    text-shadow: 0 0 15px rgba(255, 143, 200, 0.5);
+}
+
+.gallery-intro {
+    font-size: 1.2rem;
+    max-width: 650px;
+    margin: 1rem auto 2rem;
+    line-height: 1.6;
+}
+
+.gallery-section {
+    margin: 3.5rem 0;
+}
+
+.gallery-section h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.4rem;
+    color: #ffd1e8;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.gallery-section h3::before,
+.gallery-section h3::after {
+    content: '';
+    flex: 0 1 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 143, 200, 0.7), transparent);
+}
+
+.gallery-subtitle {
+    font-size: 1.05rem;
+    opacity: 0.85;
+    margin: 0.3rem 0 1.8rem;
+}
+
+/* Masonry-style layout: photos of any shape fit together */
+.gallery-grid {
+    columns: 4 240px;
+    column-gap: 1.3rem;
+    text-align: left;
+}
+
+/* Polaroid-style cards */
+.gallery-item {
+    break-inside: avoid;
+    margin: 0 0 1.3rem;
+    background: #fffaf5;
+    padding: 10px 10px 14px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    cursor: zoom-in;
+    opacity: 0;
+    transform: translateY(30px) rotate(var(--tilt, 0deg));
+    transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item.visible {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+}
+
+.gallery-item.visible:hover {
+    transform: translateY(-6px) rotate(0deg) scale(1.03);
+    box-shadow: 0 12px 30px rgba(255, 143, 200, 0.45);
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.gallery-item figcaption {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #5a3d5c;
+    text-align: center;
+}
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(5, 4, 15, 0.93);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s;
+}
+
+.lightbox.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-content {
+    max-width: 85vw;
+    text-align: center;
+}
+
+.lightbox-img {
+    max-width: 85vw;
+    max-height: 75vh;
+    border-radius: 10px;
+    box-shadow: 0 0 40px rgba(255, 143, 200, 0.35);
+}
+
+.lightbox-caption {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    color: #fff;
+    line-height: 1.5;
+}
+
+.lightbox-counter {
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+    color: #ffd1e8;
+    opacity: 0.8;
+}
+
+.lightbox-close,
+.lightbox-nav {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+    background: rgba(255, 143, 200, 0.5);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    width: 44px;
+    height: 44px;
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.lightbox-nav {
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+/* ---------- Future wife letter ---------- */
+.future-wife {
+    position: relative;
+    z-index: 3;
+    max-width: 820px;
+    margin: 5rem auto 0;
+    padding: 3rem 2rem;
+    text-align: center;
+    border: 1px solid rgba(255, 143, 200, 0.4);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 40px rgba(255, 143, 200, 0.15);
+}
+
+.future-wife h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #ff8fc8;
+    margin-bottom: 1.5rem;
+}
+
+.future-wife p {
+    font-size: 1.2rem;
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+}
+
+.future-wife .ring {
+    font-size: 3rem;
+    display: inline-block;
+    animation: ringGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes ringGlow {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.4)); }
+    50%      { transform: scale(1.12); filter: drop-shadow(0 0 16px rgba(255, 220, 240, 0.9)); }
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #ffd1e8;
+}
+
+.invite-btn {
+    display: inline-block;
+    margin-top: 1.8rem;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #8a0f22, #c2185b, #ff69b4);
+    background-size: 200% 200%;
+    box-shadow: 0 5px 20px rgba(194, 24, 91, 0.5);
+    animation: inviteShimmer 4s ease infinite;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.invite-btn:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 10px 28px rgba(255, 105, 180, 0.6);
+}
+
+@keyframes inviteShimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+}
+
+/* ---------- Final button heart burst ---------- */
+.burst-heart {
+    position: fixed;
+    z-index: 1001;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: burst 1.6s ease-out forwards;
+}
+
+@keyframes burst {
+    0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2); }
+}
+
+.love-note {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    color: #ff8fc8;
+    margin-top: 2rem;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.love-note.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .gallery-title { font-size: 2.4rem; }
+    .gallery-section h3 { font-size: 1.9rem; }
+    .gallery-grid { columns: 2 140px; column-gap: 0.8rem; }
+    .gallery-item { margin-bottom: 0.8rem; padding: 6px 6px 10px; }
+    .gallery-item figcaption { font-size: 0.8rem; }
+    .lightbox-nav { position: absolute; bottom: 1.5rem; }
+    .lightbox-prev { left: 30%; }
+    .lightbox-next { right: 30%; }
+    .lightbox-content, .lightbox-img { max-width: 94vw; }
+    .future-wife { margin: 4rem 1rem 0; padding: 2rem 1.2rem; }
+    .future-wife h2 { font-size: 2.3rem; }
+    .future-wife p { font-size: 1.05rem; }
+}

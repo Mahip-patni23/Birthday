@@ -1,0 +1,8 @@
+Put all your photos in this folder.
+
+Then open photos.js (one folder up) and add one line per photo, for example:
+
+    { src: "photos/first-date.jpg", caption: "Our first date. I was so nervous! 🙈" },
+
+Use simple file names without spaces (first-date.jpg, trip-1.jpg ...).
+Refresh the website and the photos appear in the gallery on the last page.
