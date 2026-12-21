@@ -100,6 +100,9 @@ const photoSections = [
             { src: "photos/WhatsApp Image 2026-12-11 at 3.35.40 PM.jpeg", caption: "Side by side on the ice. Wobbly feet, steady hearts. ⛸️🧡" },
             { src: "photos/WhatsApp Image 2026-12-11 at 3.36.27 PM.jpeg", caption: "One rose and your biggest smile. Easiest win of my life. 🌹😁" },
             { src: "photos/WhatsApp Image 2026-12-11 at 3.36.31 PM.jpeg", caption: "Lake lights behind us, and you waving like the cutest tourist ever. 👋🌙" },
+            { src: "photos/WhatsApp Image 2026-12-21 at 3.29.0193 PM.jpeg", caption: "On my shoulders, hand in the air, the whole crowd and the lights... and you were still my favourite part of the night. 🎶✨" },
+            { src: "photos/WhatsApp Image 2026-12-21 at 3.29.09 PM.jpeg", caption: "Road trip mode: you smiling softly, me in my shades. Best co-pilot ever. 😎🚗" },
+            { src: "photos/WhatsApp Image 2026-12-21 at 3.30.32 PM.jpeg", caption: "Your Happy Birthday Panda box, fairy lights and all. Worth every second of making it for you. 🎁🐼💖" },
             // { src: "photos/forever-1.jpg", caption: "Can't wait to call you my wife for real. 💍" },
         ]
     }
