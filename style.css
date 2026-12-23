@@ -108,3 +108,393 @@ h1 {
     .greeting { font-size: 1.2rem; }
     .cta-button { font-size: 1rem; }
 }
+
+
+/* ========== Forgiveness Modal Styles ========== */
+.forgiveness-overlay, .letter-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(ellipse at bottom, #1a0a2e 0%, #0d0820 55%, #030208 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    overflow: hidden;
+    cursor: auto;
+}
+
+.forgiveness-overlay *, .letter-overlay * {
+    cursor: auto;
+}
+
+.forgiveness-overlay .forgive-btn, 
+.forgiveness-overlay .continue-btn,
+.letter-overlay .forgive-btn,
+.letter-overlay .continue-btn {
+    cursor: pointer;
+}
+
+/* Animated stars in the overlay background */
+.forgiveness-overlay::before, .letter-overlay::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+        radial-gradient(2px 2px at 130px 80px, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(1px 1px at 160px 120px, #fff, transparent),
+        radial-gradient(2px 2px at 200px 50px, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1px 1px at 250px 90px, #fff, transparent),
+        radial-gradient(2px 2px at 300px 60px, rgba(255, 255, 255, 0.5), transparent),
+        radial-gradient(1px 1px at 350px 110px, #fff, transparent),
+        radial-gradient(2px 2px at 400px 30px, rgba(255, 255, 255, 0.8), transparent);
+    background-size: 400px 150px;
+    animation: twinkle 5s ease-in-out infinite;
+    opacity: 0.6;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 0.9; }
+}
+
+.forgiveness-overlay.hidden, .letter-overlay.hidden {
+    display: none !important;
+    visibility: hidden;
+}
+
+.forgiveness-modal, .letter-modal {
+    background: linear-gradient(145deg, #3d2a6d, #251848);
+    border-radius: 30px;
+    padding: 2.5rem 2rem;
+    max-width: 520px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(255, 105, 180, 0.4),
+                0 0 100px rgba(147, 112, 219, 0.3),
+                inset 0 0 30px rgba(255, 105, 180, 0.1);
+    border: 2px solid rgba(255, 105, 180, 0.4);
+    animation: modalPop 0.6s ease-out;
+    position: relative;
+}
+
+/* Custom scrollbar for modals */
+.forgiveness-modal::-webkit-scrollbar,
+.letter-modal::-webkit-scrollbar {
+    width: 8px;
+}
+
+.forgiveness-modal::-webkit-scrollbar-track,
+.letter-modal::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.forgiveness-modal::-webkit-scrollbar-thumb,
+.letter-modal::-webkit-scrollbar-thumb {
+    background: rgba(255, 105, 180, 0.5);
+    border-radius: 10px;
+}
+
+.forgiveness-modal::-webkit-scrollbar-thumb:hover,
+.letter-modal::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 105, 180, 0.7);
+}
+
+.forgiveness-modal::after, .letter-modal::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 105, 180, 0.1) 0%, transparent 50%);
+    animation: shimmer 4s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes shimmer {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes modalPop {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-hearts {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    animation: heartBeat 1.5s infinite;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.modal-title {
+    font-size: 2.2rem;
+    color: #ff69b4;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 20px rgba(255, 105, 180, 0.6),
+                 0 0 40px rgba(255, 105, 180, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.modal-message {
+    font-size: 1.15rem;
+    color: #e8d5ff;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.modal-message.modal-notice {
+    color: #ff69b4;
+    font-size: 1rem;
+    background: rgba(255, 105, 180, 0.15);
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 105, 180, 0.3);
+    margin-bottom: 1.5rem;
+}
+
+.modal-question {
+    font-size: 1.4rem;
+    color: #ffb6d9;
+    font-weight: bold;
+    margin: 2rem 0 1.5rem 0;
+    text-shadow: 0 0 10px rgba(255, 182, 217, 0.5);
+    position: relative;
+    z-index: 1;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.forgive-btn {
+    padding: 1.1rem 2.2rem;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    font-family: inherit;
+}
+
+.yes-btn {
+    background: linear-gradient(45deg, #ff69b4, #ff8dc7, #ff69b4);
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+    color: white;
+    box-shadow: 0 0 25px rgba(255, 105, 180, 0.6),
+                0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.yes-btn:hover {
+    transform: scale(1.1) translateY(-3px);
+    box-shadow: 0 0 40px rgba(255, 105, 180, 0.8),
+                0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.no-btn {
+    background: linear-gradient(45deg, #555, #777);
+    color: #ccc;
+    box-shadow: 0 0 10px rgba(100, 100, 100, 0.3),
+                0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.no-btn:hover {
+    transform: scale(0.95);
+    background: linear-gradient(45deg, #666, #888);
+}
+
+.no-btn.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-10px); }
+    80% { transform: translateX(10px); }
+}
+
+.no-option-message {
+    color: #ff85b3;
+    font-size: 1.05rem;
+    margin-top: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    font-style: italic;
+    text-shadow: 0 0 10px rgba(255, 133, 179, 0.4);
+    position: relative;
+    z-index: 1;
+}
+
+.no-option-message.show {
+    opacity: 1;
+    animation: bounce 0.5s ease;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* ========== Letter Modal Styles ========== */
+.letter-modal {
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.letter-header {
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.letter-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.letter-header h2 {
+    color: #ff69b4;
+    font-size: 1.9rem;
+    text-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+}
+
+.letter-content {
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    text-align: left;
+    border: 1px solid rgba(255, 105, 180, 0.25);
+    position: relative;
+    z-index: 1;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.letter-content p {
+    color: #ffd6ed;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+}
+
+.letter-content p:first-child {
+    color: #ff99cc;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.letter-content p:last-child {
+    margin-bottom: 0;
+}
+
+.letter-content .letter-signature {
+    color: #ff69b4;
+    font-size: 1.15rem;
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 105, 180, 0.3);
+    text-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+}
+
+.letter-content .letter-closing {
+    color: #ffb6d9;
+    font-size: 1.1rem;
+    text-align: right;
+    margin-top: 1.5rem;
+    font-style: italic;
+}
+
+.continue-btn {
+    padding: 1.1rem 2.5rem;
+    font-size: 1.2rem;
+    background: linear-gradient(45deg, #ff69b4, #ff8dc7, #ff69b4);
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(255, 105, 180, 0.6),
+                0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    font-weight: bold;
+    font-family: inherit;
+    position: relative;
+    z-index: 1;
+}
+
+.continue-btn:hover {
+    transform: scale(1.1) translateY(-3px);
+    box-shadow: 0 0 40px rgba(255, 105, 180, 0.8),
+                0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Hidden class for main container */
+.container.hidden {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .forgiveness-modal, .letter-modal {
+        padding: 2rem 1.5rem;
+    }
+    .modal-title { font-size: 1.5rem; }
+    .modal-message { font-size: 1rem; }
+    .modal-question { font-size: 1.1rem; }
+    .forgive-btn { padding: 0.8rem 1.5rem; font-size: 1rem; }
+    .letter-header h2 { font-size: 1.4rem; }
+    .letter-content p { font-size: 1rem; }
+}

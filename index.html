@@ -10,8 +10,72 @@
     
 </head>
 <body>
+    <!-- Forgiveness Prompt Modal -->
+    <div class="forgiveness-overlay" id="forgivenessOverlay">
+        <div class="forgiveness-modal">
+            <div class="modal-hearts">💕</div>
+            <h2 class="modal-title">Hello Maam! 🌸</h2>
+            <p class="modal-message modal-notice">
+                🚨 <strong>IMPORTANT NOTICE FROM THE DEPARTMENT OF WIFE HAPPINESS</strong> 🚨
+            </p>
+            <p class="modal-message">
+                We have received information that you are currently very angry with your husband because of his extremely childish and highly questionable behaviour. 😭
+            </p>
+            <p class="modal-message">
+                After reviewing the situation, he has been found guilty of being a certified idiot who loves his wife way too much but occasionally forgets to use his brain. 🤦🏻‍♂️
+            </p>
+            <p class="modal-message">
+                He has now approached our department with an urgent request to seek forgiveness. He has also submitted a heartfelt letter, which we would like to present to you. 💌
+            </p>
+            <p class="modal-question">Will you forgive this stupid-but-very-much-in-love husband of yours? 🥺❤️</p>
+            <div class="modal-buttons">
+                <button class="forgive-btn yes-btn" id="yesBtn">Yes, I forgive him 💗</button>
+                <button class="forgive-btn no-btn" id="noBtn">No 😤</button>
+            </div>
+            <p class="no-option-message" id="noOptionMsg">That's not an option, baby! 😘 Try again...</p>
+        </div>
+    </div>
+
+    <!-- Letter Modal -->
+    <div class="letter-overlay" id="letterOverlay">
+        <div class="letter-modal">
+            <div class="letter-header">
+                <span class="letter-icon">💌</span>
+                <h2>A Letter From Your Husband</h2>
+            </div>
+            <div class="letter-content" id="letterContent">
+                <p>My Pandaa,</p>
+                
+                <p>I know I behaved like a complete child today, and honestly, I feel terrible about it. You left work to come and meet me, probably expecting to spend some lovely time together, and instead I ended up hurting you with my silly prank. I never wanted to make you feel that way, but I know that doesn't change how you felt, and I'm genuinely sorry.</p>
+                
+                <p>There is something I really want you to understand, sweetheart. You never have to hide your anger from me. You can get upset with me, you can scold me, you can tell me exactly how much I've hurt you, and you can take your time before you're ready to talk. I will never get tired of listening to you. I don't want you to feel that you have to be okay immediately just because I've apologised.</p>
+                
+                <p>Even when you're angry with me, even when you don't want to look at me or talk to me, I still want to sit right there beside you. I want to be there, hold your hand when you let me, listen to everything you have to say and remind you that I'm not going anywhere.</p>
+                
+                <p>I don't ever want you to feel alone in your anger or sadness, especially when I'm the reason behind it. I know I won't always get everything right. I'll make silly mistakes, sometimes behave immaturely, and probably annoy you more than I should. But I promise you that I'll always try to understand you, learn from my mistakes and become a better partner for you.</p>
+                
+                <p>You mean so much more to me than I could ever put into words. You're my favourite person, my happiness, my comfort and my home. The last thing I ever want is to be the reason behind your tears or that silence when all you wanted was a little love and happiness.</p>
+                
+                <p>I love you so, so much, baby. And I hope you always remember that you don't have to be happy, smiling or in a good mood for me to love you. I love you when you're happy, when you're angry, when you're upset, when you're being stubborn and even when you're giving me that silent treatment. Every version of you is someone I want beside me.</p>
+                
+                <p>I'm sorry for today, my love. I wish I could go back and do things differently, but I can't. All I can do is make sure I learn from this and never take your feelings lightly.</p>
+                
+                <p>I want to be your safe place, not someone you have to protect your feelings from. I want to be the person you can be completely yourself with, without ever worrying that I'll walk away when things get difficult.</p>
+                
+                <p>I'm here, baby. Not just on the good days, not just when we're laughing and everything is perfect, but on the difficult days too. I'll choose you, listen to you, understand you and stand beside you, every single time.</p>
+                
+                <p>I love you endlessly, my sweetheart.</p>
+                
+                <p class="letter-signature"><strong>My baby today. My wifey tomorrow. And my forever, always. ❤️</strong></p>
+                
+                <p class="letter-closing">Your future husband ❤️</p>
+            </div>
+            <button class="continue-btn" id="continueBtn">Continue to Your Surprise 🎁</button>
+        </div>
+    </div>
+
     <div class="cursor"></div>
-    <div class="container">
+    <div class="container hidden" id="mainContainer">
         <h1>Happy Birthday, My Pandaaa💗</h1>
         <div class="nickname">my <span class="nickname-word">Sweetheart</span></div>
         <div class="greeting"></div>

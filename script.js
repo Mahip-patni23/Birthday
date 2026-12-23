@@ -1,3 +1,58 @@
+// ========== Forgiveness Modal Logic ==========
+const forgivenessOverlay = document.getElementById('forgivenessOverlay');
+const letterOverlay = document.getElementById('letterOverlay');
+const mainContainer = document.getElementById('mainContainer');
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const noOptionMsg = document.getElementById('noOptionMsg');
+const continueBtn = document.getElementById('continueBtn');
+
+// Handle "No" button click
+noBtn.addEventListener('click', () => {
+    noBtn.classList.add('shake');
+    noOptionMsg.classList.add('show');
+    
+    // Remove shake class after animation
+    setTimeout(() => {
+        noBtn.classList.remove('shake');
+    }, 500);
+});
+
+// Handle "Yes" button click
+yesBtn.addEventListener('click', () => {
+    // Hide forgiveness modal with animation
+    gsap.to('.forgiveness-modal', {
+        scale: 0.8,
+        opacity: 0,
+        duration: 0.3,
+        onComplete: () => {
+            forgivenessOverlay.classList.add('hidden');
+            // Show letter modal
+            letterOverlay.classList.remove('hidden');
+            gsap.fromTo('.letter-modal', 
+                { scale: 0.8, opacity: 0 },
+                { scale: 1, opacity: 1, duration: 0.5 }
+            );
+        }
+    });
+});
+
+// Handle "Continue" button click
+continueBtn.addEventListener('click', () => {
+    // Hide letter modal and show main content
+    gsap.to('.letter-modal', {
+        scale: 0.8,
+        opacity: 0,
+        duration: 0.3,
+        onComplete: () => {
+            letterOverlay.classList.add('hidden');
+            mainContainer.classList.remove('hidden');
+            // Trigger the main page animations
+            initMainAnimations();
+        }
+    });
+});
+
 // Cursor following effect
 const cursor = document.querySelector('.cursor');
 document.addEventListener('mousemove', (e) => {
@@ -61,8 +116,8 @@ function createFloating() {
     });
 }
 
-// Initialize animations
-window.addEventListener('load', () => {
+// Initialize main page animations (called after modals are dismissed)
+function initMainAnimations() {
     // Title animation
     gsap.to('h1', {
         opacity: 1,
@@ -89,6 +144,11 @@ window.addEventListener('load', () => {
 
     // Create floating elements periodically
     setInterval(createFloating, 1000);
+}
+
+// Initialize on page load - letter overlay starts hidden
+window.addEventListener('load', () => {
+    letterOverlay.classList.add('hidden');
 });
 
 // Hover effects
