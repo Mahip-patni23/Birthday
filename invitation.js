@@ -234,7 +234,7 @@ const CONFIG = {
     if (soundBtn) soundBtn.style.display = 'none';
     
     // Keep music variable for compatibility but don't actually use it
-    const music = { play: () => Promise.resolve(), pause: () => {}, loop: true, volume: 0 };
+    const music = { play: () => Promise.resolve(), pause: () => {}, loop: true, volume: 0, paused: true };
 
     function fadeMusicTo(target) {
         // No-op: using shared music instead
@@ -244,15 +244,17 @@ const CONFIG = {
         // No-op: shared music.js handles this
     }
 
-    soundBtn.addEventListener('click', () => {
-        if (music.paused) {
-            music.play().then(() => fadeMusicTo(0.7)).catch(() => {});
-            soundBtn.classList.remove('muted', 'nudge');
-        } else {
-            music.pause();
-            soundBtn.classList.add('muted');
-        }
-    });
+    if (soundBtn) {
+        soundBtn.addEventListener('click', () => {
+            if (music.paused) {
+                music.play().then(() => fadeMusicTo(0.7)).catch(() => {});
+                soundBtn.classList.remove('muted', 'nudge');
+            } else {
+                music.pause();
+                soundBtn.classList.add('muted');
+            }
+        });
+    }
 
     /* =================================================================
        Blow detection (microphone). Works on localhost / https only.
