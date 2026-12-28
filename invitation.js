@@ -227,32 +227,21 @@ const CONFIG = {
     requestAnimationFrame(dance);
 
     /* =================================================================
-       Music
+       Music - DISABLED: Using shared music.js (Cinnamon Girl) instead
        ================================================================= */
     const soundBtn = document.getElementById('soundToggle');
-    const music = new Audio(CONFIG.music);
-    music.loop = true;
-    music.volume = 0;
+    // Hide the invitation's own sound toggle since we're using the shared one
+    if (soundBtn) soundBtn.style.display = 'none';
+    
+    // Keep music variable for compatibility but don't actually use it
+    const music = { play: () => Promise.resolve(), pause: () => {}, loop: true, volume: 0 };
 
     function fadeMusicTo(target) {
-        const step = () => {
-            const diff = target - music.volume;
-            if (Math.abs(diff) < 0.02) { music.volume = target; return; }
-            music.volume = Math.min(1, Math.max(0, music.volume + Math.sign(diff) * 0.02));
-            requestAnimationFrame(step);
-        };
-        step();
+        // No-op: using shared music instead
     }
 
     function startMusic() {
-        soundBtn.hidden = false;
-        music.play().then(() => {
-            soundBtn.classList.remove('muted', 'nudge');
-            fadeMusicTo(0.7);
-        }).catch(() => {
-            // Autoplay blocked (e.g. revealed by blowing, not tapping). Let the user start it.
-            soundBtn.classList.add('muted', 'nudge');
-        });
+        // No-op: shared music.js handles this
     }
 
     soundBtn.addEventListener('click', () => {
