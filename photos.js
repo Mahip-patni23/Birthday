@@ -51,6 +51,7 @@ const photoSections = [
         title: "Our Adventures ✈️",
         subtitle: "Every trip is better with you, Darling",
         photos: [
+            { src: "photos/WhatsApp Image 2026-12-28 at 12.44.38 PM.jpeg", caption: "Sleepy car rides with your head on my shoulder. Best co-pilot ever. 🚗💕" },
             { src: "photos/WhatsApp Image 2026-12-11 at 2.03.07 PM.jpeg", caption: "On top of the world, and still you're the best view. 🏔️💛" },
             { src: "photos/WhatsApp Image 2026-12-11 at 1.52.02 PM.jpeg", caption: "A palace full of colours, and you're the most beautiful thing in it. 🏰🌈" },
             { src: "photos/WhatsApp Image 2026-12-11 at 2.04.22 PM.jpeg", caption: "Watching the sun go down with my head-on-shoulder girl. 🌅" },
