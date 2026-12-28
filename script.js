@@ -6,6 +6,16 @@ const yesBtn = document.getElementById('yesBtn');
 const noBtn = document.getElementById('noBtn');
 const noOptionMsg = document.getElementById('noOptionMsg');
 const continueBtn = document.getElementById('continueBtn');
+const letterTriggerBtn = document.getElementById('letterTriggerBtn');
+
+// Open modal when trigger button is clicked
+letterTriggerBtn.addEventListener('click', () => {
+    forgivenessOverlay.classList.remove('hidden');
+    gsap.fromTo('.forgiveness-modal', 
+        { scale: 0.8, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.5 }
+    );
+});
 
 // Handle "No" button click
 noBtn.addEventListener('click', () => {
@@ -39,16 +49,13 @@ yesBtn.addEventListener('click', () => {
 
 // Handle "Continue" button click
 continueBtn.addEventListener('click', () => {
-    // Hide letter modal and show main content
+    // Hide letter modal
     gsap.to('.letter-modal', {
         scale: 0.8,
         opacity: 0,
         duration: 0.3,
         onComplete: () => {
             letterOverlay.classList.add('hidden');
-            mainContainer.classList.remove('hidden');
-            // Trigger the main page animations
-            initMainAnimations();
         }
     });
 });
@@ -146,9 +153,11 @@ function initMainAnimations() {
     setInterval(createFloating, 1000);
 }
 
-// Initialize on page load - letter overlay starts hidden
+// Initialize on page load - start main animations immediately
 window.addEventListener('load', () => {
-    letterOverlay.classList.add('hidden');
+    // Both overlays start hidden (set in HTML)
+    // Initialize main page animations right away
+    initMainAnimations();
 });
 
 // Hover effects

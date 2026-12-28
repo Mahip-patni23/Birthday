@@ -10,8 +10,8 @@
     
 </head>
 <body>
-    <!-- Forgiveness Prompt Modal -->
-    <div class="forgiveness-overlay" id="forgivenessOverlay">
+    <!-- Forgiveness Prompt Modal (hidden by default) -->
+    <div class="forgiveness-overlay hidden" id="forgivenessOverlay">
         <div class="forgiveness-modal">
             <div class="modal-hearts">💕</div>
             <h2 class="modal-title">Hello Maam! 🌸</h2>
@@ -36,8 +36,8 @@
         </div>
     </div>
 
-    <!-- Letter Modal -->
-    <div class="letter-overlay" id="letterOverlay">
+    <!-- Letter Modal (hidden by default) -->
+    <div class="letter-overlay hidden" id="letterOverlay">
         <div class="letter-modal">
             <div class="letter-header">
                 <span class="letter-icon">💌</span>
@@ -74,8 +74,11 @@
         </div>
     </div>
 
+    <!-- Button to open the letter modal -->
+    <button class="letter-trigger-btn" id="letterTriggerBtn">💌 Read Letter</button>
+
     <div class="cursor"></div>
-    <div class="container hidden" id="mainContainer">
+    <div class="container" id="mainContainer">
         <h1>Happy Birthday, My Pandaaa💗</h1>
         <div class="nickname">my <span class="nickname-word">Sweetheart</span></div>
         <div class="greeting"></div>
