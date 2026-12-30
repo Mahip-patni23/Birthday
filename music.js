@@ -38,13 +38,13 @@
                 position: fixed;
                 top: 20px;
                 right: 20px;
-                width: 50px;
-                height: 50px;
+                width: 40px;
+                height: 40px;
                 border-radius: 50%;
                 border: none;
                 background: linear-gradient(45deg, #ff69b4, #da70d6);
                 color: white;
-                font-size: 1.5rem;
+                font-size: 1.2rem;
                 cursor: pointer;
                 z-index: 10000;
                 box-shadow: 0 4px 15px rgba(255, 105, 180, 0.5);
