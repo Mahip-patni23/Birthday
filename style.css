@@ -10,11 +10,13 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     background: radial-gradient(ellipse at bottom, #2e1b4f 0%, #120d2e 55%, #05040f 100%) fixed;
     font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     position: relative;
+    padding: 1rem 0 2rem;
 }
 
 .cursor {
@@ -31,6 +33,62 @@ body {
 .container {
     text-align: center;
     z-index: 1;
+}
+
+/* Circular Profile Photo Frame */
+.profile-frame {
+    width: min(180px, 40vw);
+    height: min(180px, 40vw);
+    margin: 4rem auto 1.5rem;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(45deg, #ff69b4, #ff99cc, #da70d6, #ff69b4);
+    background-size: 300% 300%;
+    animation: gradientBorder 4s ease infinite, floatPhoto 3s ease-in-out infinite;
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.6),
+                0 0 60px rgba(255, 105, 180, 0.3);
+    opacity: 0;
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+@keyframes gradientBorder {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes floatPhoto {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 768px) {
+    .profile-frame {
+        width: min(150px, 45vw);
+        height: min(150px, 45vw);
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-frame {
+        width: min(120px, 50vw);
+        height: min(120px, 50vw);
+        margin-bottom: 0.8rem;
+        box-shadow: 0 0 20px rgba(255, 105, 180, 0.5),
+                    0 0 40px rgba(255, 105, 180, 0.2);
+    }
+    
+    .profile-photo {
+        border-width: 2px;
+    }
 }
 
 h1 {
@@ -517,6 +575,25 @@ h1 {
 @keyframes gentlePulse {
     0%, 100% { box-shadow: 0 0 15px rgba(255, 105, 180, 0.5), 0 4px 10px rgba(0, 0, 0, 0.3); }
     50% { box-shadow: 0 0 25px rgba(255, 105, 180, 0.7), 0 4px 10px rgba(0, 0, 0, 0.3); }
+}
+
+@media (max-width: 768px) {
+    .letter-trigger-btn {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.85rem;
+        top: 15px;
+        left: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .letter-trigger-btn {
+        padding: 0.4rem 0.7rem;
+        font-size: 0.75rem;
+        top: 10px;
+        left: 10px;
+        border-radius: 20px;
+    }
 }
 
 @media (max-width: 768px) {

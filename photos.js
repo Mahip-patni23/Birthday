@@ -106,5 +106,21 @@ const photoSections = [
             { src: "photos/WhatsApp Image 2026-12-21 at 3.30.32 PM.jpeg", caption: "Your Happy Birthday Panda box, fairy lights and all. Worth every second of making it for you. 🎁🐼💖" },
             // { src: "photos/forever-1.jpg", caption: "Can't wait to call you my wife for real. 💍" },
         ]
+    },
+    {
+        title: "Your Birthday Celebration 🎂",
+        subtitle: "The night I got to celebrate YOU",
+        photos: [
+            { src: "photos/WhatsApp Image 2026-12-30 at 4.03.25 PM.jpeg", caption: "Flowers, cake, and that soft smile. Happy birthday, my love. 🎂💐" },
+            { src: "photos/WhatsApp Image 2026-12-30 at 4.04.05 PM.jpeg", caption: "Car selfies with my birthday girl. That smile is everything. 🚗💕" },
+            { src: "photos/WhatsApp Image 2026-12-30 at 4.03.45 PM.jpeg", caption: "Sleepy car rides with your head on my shoulder. Best co-pilot ever. 🚗💕" },
+            { src: "photos/WhatsApp Image 2026-12-30 at 4.05.37 PM.jpeg", caption: "Silly faces with the birthday candle still glowing. This is us. 🤪🕯️" },
+            { src: "photos/WhatsApp Image 2026-12-30 at 4.06.00 PM.jpeg", caption: "Your pout, my pout, and roses in the back. Birthday vibes. 😘🌹" },
+            { src: "photos/WhatsApp Image 2026-12-30 at 4.06.51 PM.jpeg", caption: "With your mama, all dressed up. Family moments I'll treasure forever. 👨‍👧‍👦🖤" },
+            { src: "photos/WhatsApp Image 2026-12-30 at 4.07.23 PM.jpeg", caption: "MJ and his girl. Your friendly neighbourhood couple. 🕷️❤️" },
+            { src: "photos/WhatsApp Image 2026-12-30 at 4.09.51 PM.jpeg", caption: "Cosy dinner date, heads together. My happy place. 🍽️💛" },
+            { src: "photos/WhatsApp Image 2026-12-30 at 4.10.07 PM.jpeg", caption: "Your hand in mine, tiny flowers between our fingers. This is love. 💐🤝" },
+            { src: "photos/WhatsApp Image 2026-12-30 at 4.11.00 PM.jpeg", caption: "All our photobooth memories in one frame. Every kiss, every laugh, forever ours. 📸💋" },
+        ]
     }
 ];

@@ -125,11 +125,20 @@ function createFloating() {
 
 // Initialize main page animations (called after modals are dismissed)
 function initMainAnimations() {
+    // Profile photo animation
+    gsap.to('.profile-frame', {
+        opacity: 1,
+        duration: 1.2,
+        y: 0,
+        ease: "power2.out"
+    });
+
     // Title animation
     gsap.to('h1', {
         opacity: 1,
         duration: 1,
         y: 20,
+        delay: 0.3,
         ease: "bounce.out"
     });
 
@@ -138,6 +147,7 @@ function initMainAnimations() {
         opacity: 1,
         duration: 1,
         y: -20,
+        delay: 0.5,
         ease: "back.out"
     });
 
